@@ -1,0 +1,17 @@
+{
+  "name": "הלהקה של זיקי",
+  "short_name": "זיקי",
+  "description": "משחק לימוד קריאה, חשבון ואנגלית לילדים, עם ניקוד והקראה בקול.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d79bff",
+  "theme_color": "#d79bff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
