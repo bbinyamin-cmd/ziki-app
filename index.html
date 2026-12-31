@@ -164,6 +164,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .fun4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fun4 .funb{font-size:19px}
 .funb.g{background:#2bb673;box-shadow:0 5px 0 #1b8653}.funb.o{background:#ff8a3d;box-shadow:0 5px 0 #c9621c}
+.mornb{width:100%;margin:0 0 12px;border-radius:22px;padding:10px 14px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ffd23f,#ff9f43);box-shadow:0 5px 0 #c9771c;color:#1d2b53;text-align:right}
+.mornb>span:first-child{font-size:44px}.mornb b{display:block;font-size:22px}.mornb small{font-size:17px;font-weight:700}
+.mornb.all{background:linear-gradient(135deg,#7ee0a0,#2bb673);box-shadow:0 5px 0 #1b8653}
+.mlist{display:grid;gap:12px;margin-top:12px}
+.mtask{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:10px 12px;box-shadow:0 4px 0 var(--line)}
+.mtask .mt{flex:1;background:none;box-shadow:none;padding:0;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:var(--ink);text-align:right;min-height:64px}
+.mtask .mt>span:first-child{font-size:46px;line-height:1}
+.mtask .mc{margin-inline-start:auto;width:46px;height:46px;border-radius:50%;border:4px solid var(--line);display:grid;place-items:center;font-size:28px;color:#fff;flex:none}
+.mtask.d{background:#e3f9ea;box-shadow:0 4px 0 #9fd9b3}.mtask.d .mc{background:var(--ok);border-color:var(--ok)}
+.mtask.d .mt{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#2bb67388}
+.mtask.pop{animation:mpop .45s}@keyframes mpop{40%{transform:scale(1.06)}}
+.mstreak{text-align:center;font-size:20px;font-weight:800;margin:14px 0 0}
 .stick{margin:14px 0 4px;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 4px 0 var(--line);text-align:center}
 .stick h3{margin:0 0 6px;font-size:20px}.stick .sl{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:34px}
 .stick .sl span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
@@ -305,6 +317,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    <div class="food" id="food"></div>
    <div class="grow" id="grow"></div>
   </div>
+  <button class="mornb" id="toMorn"><span>☀️</span><span><b>מְשִׂימוֹת הַבֹּקֶר</b><small id="mornp"></small></span></button>
   <button class="showb" id="toShow"><span>🎬</span><span><b>הַהוֹפָעָה שֶׁל הַיּוֹם</b><small id="showp"></small><span class="rounds" id="rnds"></span></span></button>
   <div class="fun4">
    <button class="funb o" id="feed"><span>🍎</span>לְהַאֲכִיל</button>
@@ -313,6 +326,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    <button class="funb b" id="toCloset"><span>👕</span>הַמֶּלְתָּחָה</button>
   </div>
   <div class="stick" id="stick"></div>
+ </div>
+</section>
+
+<!-- morning routine -->
+<section class="scr" id="morn" style="background:linear-gradient(#ffe9a8,#fff6dc 320px)">
+ <div class="wrap">
+  <div class="top"><button class="ib" data-home aria-label="לחדר"><svg style="color:#1d2b53"><use href="#i-home"/></svg></button><div class="pill nt"><span>🎵</span><span class="ntsv">0</span></div></div>
+  <div class="room" style="min-height:0">
+   <div class="pbub"><p id="mmsg"></p><button class="spk" data-say="mmsg" data-pet="1" aria-label="להשמיע"><svg><use href="#i-spk"/></svg></button></div>
+   <div class="petw" id="mpet" style="height:150px"></div>
+  </div>
+  <div class="mlist" id="mlist"></div>
+  <p class="mstreak" id="mstreak"></p>
  </div>
 </section>
 
@@ -421,6 +447,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <p class="note">על כל יום שבו היא מסיימת את שלושת הסבבים של "ההופעה היומית" היא מקבלת מדבקה. כשהלוח מתמלא, היא רואה את הפרס שכתבתם כאן (וזיקי מקריאה אותו).</p>
   <div class="fld"><label for="p-prize">הפרס (כתבו עם ניקוד, אם אפשר)</label><input id="p-prize" placeholder="למשל: גְּלִידָה עִם אַבָּא"></div>
   <div class="fld"><label for="p-goal">כמה ימים עד הפרס</label><select id="p-goal"><option value="3">3 ימים</option><option value="5">5 ימים</option><option value="7">7 ימים</option><option value="10">10 ימים</option></select></div>
+
+  <h2>משימות הבוקר</h2>
+  <p class="note">בכל בוקר היא מסמנת לבד: סידור מיטה, התלבשות, צחצוח שיניים, הסתרקות ונעליים. על כל משימה היא מקבלת תווים, ועל כל החמש יש בונוס של 5 תווים. ימים רצופים מוצגים לה כ"רצף". הרשימה מתאפסת כל יום.</p>
+  <div class="fld"><label for="p-mon">להציג את משימות הבוקר</label><input type="checkbox" id="p-mon"></div>
+  <div class="fld"><label for="p-mpts">תווים לכל משימה</label><select id="p-mpts"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+  <p class="note" id="mhist"></p>
 
   <h2>רמות – משתנות לבד תוך כדי משחק</h2>
   <p class="note">הכלי עוקב אחרי כל תשובה. אחרי 5 תשובות נכונות ברצף (בניסיון הראשון) הרמה עולה מיד, גם באמצע שלב. אם 2 מתוך 3 השאלות האחרונות היו קשות לה, הרמה יורדת מיד והשאלות הבאות קלות יותר. אחרי שתי שאלות קשות ברצף יש פחות אפשרויות לבחירה והרמז מגיע מוקדם יותר. שאלה שהיא ענתה עליה נכון בניסיון הראשון לא חוזרת במשך 3 ימים, ובתוך אותו שלב שום שאלה לא חוזרת. אפשר גם לקבוע רמה קבועה.</p>
@@ -550,6 +582,7 @@ if(!P.v3){P.open.r8=1;P.open.m7=1;P.v3=1}
 if(!P.v4){P.open.e1=1;P.open.e2=1;P.v4=1}
 if(!P.v5){P.open.n1=1;P.open.n3=1;if(P.mins===15)P.mins=40;P.v5=1}
 P.show=P.show||{d:'',r:0,q:[],i:0};P.mast=P.mast||{};P.goal=P.goal||{n:5,prize:'',got:[]};
+P.morn=Object.assign({on:true,pts:2,d:'',done:[],hist:{}},P.morn||{});
 P.lv.en=P.lv.en||1;P.lvm.en=P.lvm.en||'a';P.hist.en=P.hist.en||[];P.eerr=P.eerr||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -918,6 +951,7 @@ function room(first){sStop();if(!P.pet)return hatch();showFix();show('room');sho
  $('#rnds').innerHTML=[0,1,2].map(i=>'<i class="'+(i<r?'d':'')+'"></i>').join('');$('#toShow').style.animation=r>=3?'none':'';
  const g=P.goal,got=g.got.length;
  $('#stick').innerHTML='<h3>לוּחַ הַמַּדְבֵּקוֹת שֶׁלִּי</h3><div class="sl">'+[...Array(g.n)].map((_,i)=>'<span>'+(i<got?['⭐','🌈','🦄','🎀','💖','🌸','🍭','🎈','👑','🎵'][i%10]:'')+'</span>').join('')+'</div>'+(g.prize?'<p>🎁 '+esc(g.prize)+'</p>':'');
+ mornFix();const mb=$('#toMorn'),mn=P.morn.done.length;mb.hidden=!P.morn.on;mb.classList.toggle('all',mn>=MT.length);$('#mornp').textContent=mn>=MT.length?'סִיַּמְתְּ הַכֹּל! 🌟':mn+' מִתּוֹךְ '+MT.length+' · '+P.morn.pts+' תָּוִים לְכׇל מְשִׂימָה';
  $('#food').classList.remove('on');
  const m=miss?'הִתְגַּעְגַּעְתִּי אֵלַיִךְ! טוֹב שֶׁבָּאת.':!fed?'אֲנִי רָעֵב! בּוֹאִי נַרְוִיחַ תָּוִים בַּהוֹפָעָה, וְתַאֲכִילִי אוֹתִי.':r<3?'בּוֹאִי לַהוֹפָעָה שֶׁל הַיּוֹם! אֲנִי רוֹצֶה לִרְקֹד אִתָּךְ.':'אַתְּ כּוֹכֶבֶת! סִיַּמְנוּ אֶת הַהוֹפָעָה שֶׁל הַיּוֹם. אֶפְשָׁר לְשַׂחֵק בָּאִיִּים.';
  $('#pmsg').textContent=m;if(first){if(!giftCheck())sayPet(m)}}
@@ -942,6 +976,26 @@ $('#food').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||!FEED)return;
  setTimeout(()=>{fl.parentNode&&fl.parentNode.removeChild(fl);tone([660,880,990],.08);room();const pe=$('#petw').firstChild;pe.classList.add('jump');const m=pick(['יַאמִי! תּוֹדָה!','מַמָּשׁ טָעִים!','מְמְמ... עוֹד!'])+' קָרָאת נָכוֹן: '+t[0]+'!';$('#pmsg').textContent=m;sayPet(m)},750)};
 $('#toIsl').onclick=()=>{home();say($('#hmsg').textContent)};
 $('#petw').addEventListener('pointerdown',()=>{},{passive:true});
+
+/* morning routine: Shai marks what she did by herself and earns notes */
+const MT=[{k:'bed',e:'🛏️',t:'סִדּוּר הַמִּטָּה',ok:'סִדַּרְתְּ אֶת הַמִּטָּה!'},{k:'dress',e:'👕',t:'לְהִתְלַבֵּשׁ',ok:'הִתְלַבַּשְׁתְּ לְבַד!'},{k:'teeth',e:'🪥',t:'צִחְצוּחַ שִׁנַּיִם',ok:'צִחְצַחְתְּ שִׁנַּיִם! אֵיזֶה חִיּוּךְ!'},{k:'hair',e:'💇‍♀️',t:'לְהִסְתָּרֵק',ok:'הִסְתָּרַקְתְּ! אֵיזֶה יֹפִי!'},{k:'shoes',e:'👟',t:'נַעֲלַיִם',ok:'נָעַלְתְּ נַעֲלַיִם! מוּכָנָה לָצֵאת!'}];
+const MBONUS=5;
+function mornFix(){const M=P.morn;if(M.d!==today()){M.d=today();M.done=[];M.bon=0}}
+function mornStreak(){let n=0;const d=new Date();if((P.morn.hist[today()]||0)<MT.length)d.setDate(d.getDate()-1);
+ for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if((P.morn.hist[k]||0)>=MT.length){n++;d.setDate(d.getDate()-1)}else break}return n}
+function morning(){mornFix();show('morn');shownotes();const M=P.morn,n=M.done.length;
+ $('#mpet').innerHTML=P.pet?petSVG(P.pet.c,pStage()):'';if($('#mpet').firstChild)$('#mpet').firstChild.onclick=e=>petTap(e.currentTarget);
+ $('#mmsg').textContent=n>=MT.length?'כׇּל הַכָּבוֹד! הִתְאַרְגַּנְתְּ לְבַד! אַתְּ מוּכָנָה לַיּוֹם.':n?'יָפֶה! מָה עוֹד עָשִׂית? לַחֲצִי עַל מָה שֶׁסִּיַּמְתְּ.':'בֹּקֶר טוֹב'+nm()+'! מָה כְּבָר עָשִׂית הַבֹּקֶר? לַחֲצִי עַל מָה שֶׁסִּיַּמְתְּ.';
+ $('#mlist').innerHTML=MT.map(t=>{const d=M.done.includes(t.k);return '<div class="mtask'+(d?' d':'')+'" data-mk="'+t.k+'"><button class="mt" data-mt="'+t.k+'"><span>'+t.e+'</span><span id="mt-'+t.k+'">'+t.t+'</span><i class="mc">'+(d?'✓':'')+'</i></button><button class="spk" data-say="mt-'+t.k+'" aria-label="להשמיע"><svg><use href="#i-spk"/></svg></button></div>'}).join('');
+ const sk=mornStreak();$('#mstreak').textContent=sk>=2?'🔥 '+sk+' יָמִים בִּרְצִיפוּת שֶׁהִתְאַרְגַּנְתְּ לְבַד!':''}
+$('#mlist').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;mornFix();const M=P.morn,k=b.dataset.mt,t=MT.find(x=>x.k===k),i=M.done.indexOf(k);
+ if(i>=0){M.done.splice(i,1);P.notes=Math.max(0,(P.notes||0)-M.pts);M.hist[today()]=M.done.length;save();morning();sayPet('בְּסֵדֶר, נְסַמֵּן כְּשֶׁתְּסַיְּמִי.');return}
+ M.done.push(k);M.hist[today()]=M.done.length;const ks=Object.keys(M.hist).sort();if(ks.length>40)delete M.hist[ks[0]];addNotes(M.pts);tone([660,880,1175],.09);morning();
+ const el=$('#mlist [data-mk="'+k+'"]');if(el)el.classList.add('pop');
+ if(M.done.length>=MT.length&&!M.bon){M.bon=1;addNotes(MBONUS);save();confetti();jingle();const sk=mornStreak();
+  setTimeout(()=>modal('☀️','הִתְאַרְגַּנְתְּ לְבַד!','סִיַּמְתְּ אֶת כׇּל מְשִׂימוֹת הַבֹּקֶר. קִבַּלְתְּ עוֹד '+MBONUS+' תָּוִים!'+(sk>=2?' זֶה כְּבָר '+sk+' יָמִים בִּרְצִיפוּת!':''),()=>room()),500)}
+ else{const m=t.ok+' '+pick(['כׇּל הַכָּבוֹד!','מְעֻלֶּה!','אַתְּ אַלּוּפָה!'])+' קִבַּלְתְּ '+M.pts+' תָּוִים.';$('#mmsg').textContent=m;sayPet(m)}};
+$('#toMorn').onclick=()=>{morning();sayPet($('#mmsg').textContent)};
 
 /* the daily show: 3 rounds of 3 games (about 10 minutes each) */
 function showFix(){if(P.show.d!==today())P.show={d:today(),r:0,q:[],i:0}}
@@ -1069,7 +1123,9 @@ $('#pad').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=
 $('#parBack').onclick=home;
 const NAMES=Object.fromEntries(ST.map(s=>[s.id,(s.w==='m'?'חשבון ':s.w==='e'?'אנגלית ':'קריאה ')+(inW(s.w).indexOf(s)+1)+'. '+s.t]));
 function parent(){
- $('#p-name').value=P.name;$('#p-auto').checked=!!P.auto;$('#p-pass').value=String(P.pass);$('#p-mins').value=P.mins;$('#p-rate').value=String(P.rate);$('#p-reward').value=P.reward;$('#p-pin').value=P.pin;$('#p-script').value=P.script;$('#p-vmode').value=P.vmode||'n';shownotes();$('#p-prize').value=P.goal.prize;$('#p-goal').value=String(P.goal.n);
+ $('#p-name').value=P.name;$('#p-auto').checked=!!P.auto;$('#p-pass').value=String(P.pass);$('#p-mins').value=P.mins;$('#p-rate').value=String(P.rate);$('#p-reward').value=P.reward;$('#p-pin').value=P.pin;$('#p-script').value=P.script;$('#p-vmode').value=P.vmode||'n';shownotes();$('#p-prize').value=P.goal.prize;$('#p-mon').checked=!!P.morn.on;$('#p-mpts').value=String(P.morn.pts);
+ {const ks=Object.keys(P.morn.hist).sort().reverse().slice(0,7);$('#mhist').textContent=ks.length?'7 הימים האחרונים: '+ks.map(k=>(+k.slice(8))+'.'+(+k.slice(5,7))+' – '+P.morn.hist[k]+'/5').join(' · '):'עוד לא סומנו משימות בוקר.'}
+ $('#p-goal').value=String(P.goal.n);
  ['let','num','en'].forEach(k=>{const sel=$('#p-lv-'+k),D=SK[k].d;sel.innerHTML='<option value="a">אוטומטי (עכשיו: רמה '+Math.min(P.lv[k]||1,SK[k].max)+' – '+D[Math.min(P.lv[k]||1,SK[k].max)-1]+')</option>'+D.map((d,i)=>'<option value="'+(i+1)+'">קבוע: רמה '+(i+1)+' – '+d+'</option>').join('');sel.value=String(P.lvm[k]||'a')});
  pickV();const hv=heVoices().sort((a,b)=>vScore(b)-vScore(a));$('#p-voice').innerHTML='<option value="">אוטומטי (הכי טבעי שיש)</option>'+hv.map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+'</option>').join('');$('#p-voice').value=P.voice||'';
  let nv=0;try{nv=speechSynthesis.getVoices().length}catch(e){}
@@ -1089,6 +1145,7 @@ function parent(){
 $('#ptb').onclick=e=>{const b=e.target.closest('[data-op]');if(!b)return;const id=b.dataset.op;if(P.open[id])delete P.open[id];else P.open[id]=1;if(!P.open.s1&&!inW('r').some(s=>P.open[s.id]))P.open.s1=1;if(!inW('m').some(s=>P.open[s.id]))P.open.m1=1;save();parent()};
 const bindF=(id,f)=>$(id).addEventListener('change',()=>{f($(id));save()});
 bindF('#p-name',e=>P.name=e.value.trim());bindF('#p-auto',e=>P.auto=e.checked);bindF('#p-pass',e=>P.pass=+e.value);
+bindF('#p-mon',e=>P.morn.on=e.checked);bindF('#p-mpts',e=>P.morn.pts=+e.value);
 bindF('#p-script',e=>P.script=e.value);
 bindF('#p-lv-en',e=>{P.lvm.en=e.value;if(e.value!=='a')P.lv.en=+e.value;P.hist.en=[]});
 bindF('#p-lv-let',e=>{P.lvm.let=e.value;if(e.value!=='a')P.lv.let=+e.value;P.hist.let=[]});bindF('#p-lv-num',e=>{P.lvm.num=e.value;if(e.value!=='a')P.lv.num=+e.value;P.hist.num=[]});
