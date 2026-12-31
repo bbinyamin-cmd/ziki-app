@@ -1,6 +1,6 @@
 /* offline support: the app keeps working without internet once opened.
    The page itself is always fetched fresh when online, so updates arrive by themselves. */
-const C='ziki-202612311234';
+const C='ziki-202612311302';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
