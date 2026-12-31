@@ -463,7 +463,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <h2>הילדות במכשיר הזה</h2>
   <p class="note">לכל ילדה יש פרופיל משלה: חיית מחמד, תווים, רמות, משימות בוקר והתקדמות. כשיש יותר מילדה אחת, בכניסה מופיע "מִי מְשַׂחֶקֶת?", ובחדר יש כפתור 👧 להחלפה. ההגדרות שבעמוד הזה הן של הילדה שמסומנת כ"עכשיו".</p>
   <div id="plist"></div>
-  <div class="fld"><label for="p-track">המסלול של הילדה הזאת</label><select id="p-track"><option value="b">כיתה ב (כל השלבים)</option><option value="g">גן חובה / עולה לכיתה א (צלילים, ניקוד ראשון, ציור אותיות, ספירה עד 20)</option></select></div>
+  <div class="fld"><label for="p-track">המסלול של הילדה הזאת</label><select id="p-track"><option value="b">כיתה ב (כל השלבים)</option><option value="g">גן חובה / עולה לכיתה א (צלילים, ניקוד ראשון, ציור אותיות בדפוס, ספירה עד 20)</option></select></div>
   <div class="fld"><label for="p-nname">ילדה חדשה: השם (עם ניקוד, אם אפשר)</label><input id="p-nname" placeholder="למשל: נוֹגָה"></div>
   <div class="fld"><label for="p-ntrack">המסלול שלה</label><select id="p-ntrack"><option value="g">גן חובה / עולה לכיתה א</option><option value="b">כיתה ב</option></select></div>
   <div class="btns"><button class="btn" id="padd">הוספת ילדה</button></div>
@@ -612,7 +612,8 @@ P.show=P.show||{d:'',r:0,q:[],i:0};P.mast=P.mast||{};P.goal=P.goal||{n:5,prize:'
 P.morn=Object.assign({on:true,pts:2,d:'',done:[],hist:{}},P.morn||{});
 P.lv.en=P.lv.en||1;P.lvm.en=P.lvm.en||'a';P.hist.en=P.hist.en||[];P.eerr=P.eerr||{};
 P.track=P.track||'b';
-if(P.track==='g'&&!P.tg){P.open={s1:1,r8:1,s3:1,n1:1,s6:1,m1:1,m7:1,e1:1,e2:1};P.lv.let=2;P.tg=1}}
+if(P.track==='g'&&!P.tg){P.open={s1:1,r8:1,s3:1,n1:1,s6:1,m1:1,m7:1,e1:1,e2:1};P.lv.let=2;P.tg=1}
+if(P.track==='g'&&!P.tgd){P.script='d';P.tgd=1}}
 initP();
 const save=()=>{try{localStorage.setItem(curKey(),JSON.stringify(P))}catch(e){}const me=PR.list.find(x=>x.id===PR.cur);if(me&&me.name!==P.name){me.name=P.name;saveP()}};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1185,13 +1186,13 @@ function parent(){
 $('#ptb').onclick=e=>{const b=e.target.closest('[data-op]');if(!b)return;const id=b.dataset.op;if(P.open[id])delete P.open[id];else P.open[id]=1;if(!P.open.s1&&!inW('r').some(s=>P.open[s.id]))P.open.s1=1;if(!inW('m').some(s=>P.open[s.id]))P.open.m1=1;save();parent()};
 const bindF=(id,f)=>$(id).addEventListener('change',()=>{f($(id));save()});
 bindF('#p-name',e=>P.name=e.value.trim());bindF('#p-auto',e=>P.auto=e.checked);bindF('#p-pass',e=>P.pass=+e.value);
-bindF('#p-track',e=>{P.track=e.value;if(P.track==='g'&&!P.tg){P.open=Object.assign(P.open,{s3:1,n1:1,s6:1});P.tg=1}});
+bindF('#p-track',e=>{P.track=e.value;if(P.track==='g'&&!P.tgd){P.script='d';P.tgd=1;$('#p-script').value='d'}if(P.track==='g'&&!P.tg){P.open=Object.assign(P.open,{s3:1,n1:1,s6:1});P.tg=1}});
 let pdel='';$('#plist').onclick=e=>{const sw=e.target.closest('[data-psw]'),dl=e.target.closest('[data-pdel]');
  if(sw){useProf(sw.dataset.psw);parent();return}
  if(dl){const id=dl.dataset.pdel;if(pdel!==id){pdel=id;dl.textContent='בטוח? לחצו שוב';setTimeout(()=>{pdel='';parent()},4000);return}
   try{localStorage.removeItem(keyOf(id))}catch(x){}PR.list=PR.list.filter(x=>x.id!==id);saveP();pdel='';parent()}};
 $('#padd').onclick=()=>{const n=$('#p-nname').value.trim();if(!n){$('#p-nname').focus();return}
- const id='p'+Date.now().toString(36),d={name:n,track:$('#p-ntrack').value,pin:P.pin,rate:P.rate,voice:P.voice,vmode:P.vmode,script:P.script,mins:P.mins,pass:P.pass,auto:P.auto,reward:P.reward};
+ const id='p'+Date.now().toString(36),d={name:n,track:$('#p-ntrack').value,pin:P.pin,rate:P.rate,voice:P.voice,vmode:P.vmode,script:$('#p-ntrack').value==='g'?'d':P.script,tgd:1,mins:P.mins,pass:P.pass,auto:P.auto,reward:P.reward};
  try{localStorage.setItem(keyOf(id),JSON.stringify(d))}catch(x){}const me=PR.list.find(x=>x.id===PR.cur);if(me)me.name=P.name;PR.list.push({id,name:n});saveP();$('#p-nname').value='';parent()};
 bindF('#p-mon',e=>P.morn.on=e.checked);bindF('#p-mpts',e=>P.morn.pts=+e.value);
 bindF('#p-script',e=>P.script=e.value);
